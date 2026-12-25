@@ -184,7 +184,7 @@
   <header class="site-header" id="siteHeader">
     <div class="container header-row">
       <button class="icon-btn menu-toggle" onclick="toggleDrawer(true)" aria-label="Menu"><i class="bi bi-list"></i></button>
-      <a href="#/home" class="brand" aria-label="AINFO Beranda"><img class="brand-logo" src="./ainfo-home-garden-logo.svg" alt="AINFO Home and Garden"></a>
+      <a href="#/home" class="brand" aria-label="AINFO Beranda"><img class="brand-logo" src="./AINFO.png" alt="Logo AINFO"></a>
       <div class="header-search"><input id="globalSearch" placeholder="Cari berita, produk, lowongan..."><i class="fa-solid fa-magnifying-glass"></i></div>
       <div class="header-actions">
         <button class="icon-btn" onclick="go('cart')" aria-label="Keranjang"><i class="bi bi-cart3"></i><span id="cartBadge" style="position:absolute;margin:-24px 0 0 24px;background:var(--orange);color:#fff;border-radius:999px;font-size:8px;padding:2px 5px"></span></button><button class="icon-btn" onclick="go('saved')" aria-label="Bookmark"><i class="bi bi-bookmark"></i></button>
@@ -559,6 +559,6 @@ async function runGlobalSearch(q){q=String(q||'').trim();if(q.length<2)return;ai
 document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim();if(!q)return;runGlobalSearch(q)}});
 window.addEventListener('hashchange',()=>{stopArticleAudio(false);toggleDrawer(false);render()});window.addEventListener('load',()=>{if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();syncAuth(true).then(()=>{if(['profile','onboarding'].includes(current()))render()});setTimeout(()=>document.getElementById('appSplash')?.classList.add('hide'),650);setTimeout(()=>{updatePwaInstallButtons();if(!isPwaStandalone()&&!localStorage.getItem(PWA_INSTALL_SEEN))showPwaInstallPopup(true)},1450)});
 </script>
-<script src="./evergreen-theme.js?v=5" defer></script>
+<!-- Legacy evergreen-theme.js disabled: it filters the AINFO newsroom feed and overrides render(). -->
 </body>
 </html>
