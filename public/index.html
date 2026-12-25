@@ -32,7 +32,7 @@
   
   <title>AINFO - Berita Terkini, Nasional, Ekonomi & Teknologi</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="stylesheet" href="./evergreen-theme.css?v=4">
+  <link rel="stylesheet" href="./evergreen-theme.css?v=5">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -161,7 +161,7 @@
 }
 
 </style>
-<script src="production-sync.js"></script>
+<script src="production-sync.js?v=2"></script>
 <script id="ainfo-splash-failsafe">
 (function(){
   function releaseSplash(){
@@ -177,7 +177,7 @@
   window.addEventListener('error',function(){window.setTimeout(releaseSplash,300);},{once:true});
 })();
 </script>
-  <link rel="stylesheet" href="./ainfo-editorial.css?v=1">
+  <link rel="stylesheet" href="./ainfo-editorial.css?v=2">
 </head>
 <body>
   <div class="app-splash" id="appSplash" aria-hidden="true"><div class="splash-inner"><div class="splash-brand">AINFO</div><b>Berita Terkini &amp; Informasi Pilihan</b><span>Menyiapkan halaman AINFO…</span></div></div>
@@ -557,7 +557,7 @@ let ainfoSearchCache={q:'',articles:[],products:[],jobs:[],loading:false,error:'
 function searchPage(q){return `<div class="page"><div class="container" style="padding-top:18px"><div class="section-title"><div><span class="badge">PENCARIAN</span><h2>Hasil untuk “${escapeHtml(q)}”</h2></div></div><div id="searchResults">${ainfoSearchCache.loading?'<div class="card"><i class="fa-solid fa-spinner fa-spin"></i> Mencari…</div>':ainfoSearchCache.error?`<div class="card">${escapeHtml(ainfoSearchCache.error)}</div>`:'<div class="card">Masukkan kata kunci minimal 2 karakter.</div>'}</div></div></div>`}
 async function runGlobalSearch(q){q=String(q||'').trim();if(q.length<2)return;ainfoSearchCache={q,articles:[],products:[],jobs:[],loading:true,error:''};if(current()!=='search'||decodeURIComponent(location.hash.split('/')[2]||'')!==q){location.hash='#/search/'+encodeURIComponent(q);return}render();try{const r=await fetch('/api/search?q='+encodeURIComponent(q));const d=await r.json();if(!r.ok)throw new Error(d.message||'Pencarian gagal');ainfoSearchCache={q,articles:d.articles||[],products:d.products||[],jobs:d.jobs||[],loading:false,error:''};const host=document.getElementById('searchResults');if(host)host.innerHTML=`<div class="grid"><div class="card"><h3>Berita (${ainfoSearchCache.articles.length})</h3>${ainfoSearchCache.articles.map(a=>`<div class="rec-item" onclick="location.href='/read/${encodeURIComponent(a.slug)}/'"><img src="${escapeHtml(a.image_url||'./AINFO.png')}" alt=""><div><b>${escapeHtml(a.title)}</b><div class="meta">${escapeHtml(a.category||'Berita')} · ${Number(a.views||0).toLocaleString('id-ID')} pembaca</div></div></div>`).join('')||'<div class="meta">Tidak ada hasil.</div>'}</div><div class="card"><h3>Shopping (${ainfoSearchCache.products.length})</h3>${ainfoSearchCache.products.map(p=>`<div class="job-card" onclick="go('product/${p.id}')"><div><b>${escapeHtml(p.name)}</b><div class="meta">${escapeHtml(p.category||'')} · ${money(p.price||0)}</div></div></div>`).join('')||'<div class="meta">Tidak ada hasil.</div>'}<h3 style="margin-top:18px">Jobs (${ainfoSearchCache.jobs.length})</h3>${ainfoSearchCache.jobs.map(j=>`<div class="job-card" onclick="go('jobs')"><div><b>${escapeHtml(j.title)}</b><div class="meta">${escapeHtml(j.company||'')} · ${escapeHtml(j.location||'')}</div></div></div>`).join('')||'<div class="meta">Tidak ada hasil.</div>'}</div></div>`}catch(e){ainfoSearchCache.loading=false;ainfoSearchCache.error=e.message||String(e);render()}}
 document.getElementById('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value.trim();if(!q)return;runGlobalSearch(q)}});
-window.addEventListener('hashchange',()=>{stopArticleAudio(false);toggleDrawer(false);render()});window.addEventListener('load',()=>{if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});render();syncAuth(true).then(()=>{if(['profile','onboarding'].includes(current()))render()});setTimeout(()=>document.getElementById('appSplash')?.classList.add('hide'),650);setTimeout(()=>{updatePwaInstallButtons();if(!isPwaStandalone()&&!localStorage.getItem(PWA_INSTALL_SEEN))showPwaInstallPopup(true)},1450)});
+window.addEventListener('hashchange',()=>{stopArticleAudio(false);toggleDrawer(false);render()});window.addEventListener('load',()=>{if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js?v=4',{updateViaCache:'none'}).catch(e=>console.warn('AINFO service worker:',e));try{render()}catch(error){console.error('AINFO initial render failed:',error);const app=document.getElementById('app');if(app)app.innerHTML='<section style="max-width:680px;margin:48px auto;padding:28px 20px;background:#fff;border:1px solid #e5eaf2;border-radius:14px;text-align:center"><h2 style="color:#0b1f45">AINFO sedang mengalami kendala</h2><p style="color:#68758b">Halaman gagal dimuat dengan sempurna. Muat ulang halaman untuk mencoba kembali.</p><button onclick="location.reload()" style="padding:11px 20px;border:0;border-radius:8px;background:#1456d9;color:#fff;font-weight:700">Muat Ulang</button></section>'}document.getElementById('appSplash')?.classList.add('hide');syncAuth(true).then(()=>{if(['profile','onboarding'].includes(current())){try{render()}catch(e){console.error('AINFO account render failed:',e)}}});setTimeout(()=>{updatePwaInstallButtons();if(!isPwaStandalone()&&!localStorage.getItem(PWA_INSTALL_SEEN))showPwaInstallPopup(true)},1450)});
 </script>
 <!-- Legacy evergreen-theme.js disabled: it filters the AINFO newsroom feed and overrides render(). -->
 </body>
