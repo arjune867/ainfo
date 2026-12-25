@@ -102,3 +102,30 @@ a{transition:color .18s ease}
   .mini-stack{grid-template-columns:1fr}
   .mini-news h3{font-size:13px}
 }
+
+
+/* Newsroom homepage refinement */
+.home-subtitle{margin:5px 0 0;color:#758198;font-size:12px;line-height:1.5}
+.home-rich{margin-top:24px}
+.home-rich-section{margin:26px 0}
+.home-rich-section .section-head{margin-top:0}
+.popular-side .panel{padding:16px}
+.popular-side .panel h3{font-size:17px;font-weight:900;border-bottom:2px solid var(--cyan);padding-bottom:11px;margin:0 0 10px}
+.popular-item{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
+.popular-item:last-child{border-bottom:0}
+.popular-item .num{font-size:22px;line-height:1;font-weight:950;color:#b6c4d9}
+.popular-item b{font-size:13px;line-height:1.35;color:var(--navy)}
+.popular-item .meta{display:block;margin-top:5px}
+.mini-news b{display:block}
+.adbox{min-height:90px}
+.footer-brand img{object-fit:contain;max-width:115px}
+.footer-top{gap:28px}
+.footer-newsroom{border-top:1px solid rgba(255,255,255,.14);padding-top:16px}
+@media(max-width:760px){
+  .home-rich{margin-top:12px}
+  .home-rich-section{margin:20px 0}
+  .popular-side .panel{padding:13px}
+  .popular-item{grid-template-columns:26px minmax(0,1fr);padding:9px 0}
+  .popular-item .num{font-size:19px}
+  .home-subtitle{font-size:11px}
+}
